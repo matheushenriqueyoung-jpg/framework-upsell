@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framework de Upsell — Matheus Lourenço</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        header .author {
+            font-size: 1.1em;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        .intro-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .intro-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .intro-section p {
+            font-size: 1.05em;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 8px;
+        }
+
+        .flow-step {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #667eea;
+        }
+
+        .flow-step:nth-child(even) {
+            border-left-color: #764ba2;
+            color: #764ba2;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .file-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .file-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .file-header h3 {
+            font-size: 1.4em;
+            margin-bottom: 5px;
+        }
+
+        .file-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .file-content {
+            padding: 25px;
+        }
+
+        .file-content h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .file-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 0.95em;
+        }
+
+        .file-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .file-features li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 0.9em;
+            border-bottom: 1px solid #eee;
+        }
+
+        .file-features li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .file-features li:last-child {
+            border-bottom: none;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95em;
+            width: 100%;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .how-to-use {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .how-to-use h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .step {
+            padding: 25px;
+            background: #f8f9ff;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .timeline {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .timeline h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item:not(:last-child):after {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 25px;
+            width: 4px;
+            height: 40px;
+            background: #667eea;
+            opacity: 0.3;
+        }
+
+        .timeline-content h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .faq {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .faq h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            color: #667eea;
+        }
+
+        .faq-answer {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-toggle {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .files-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-section,
+            .how-to-use,
+            .timeline,
+            .faq {
+                padding: 25px;
+            }
+
+            .process-flow {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Framework de Upsell</h1>
+            <p>Sistema Completo para Criar Copy de Upsell de Alta Conversão</p>
+            <p class="author">Por Matheus Lourenço</p>
+        </header>
+
+        <div class="intro-section">
+            <h2>O Que Você Vai Receber</h2>
+            <p>Este framework é o resultado de meses de testes, refinamento e validação com múltiplos upsells reais que convertem.</p>
+            <p>Você vai ter acesso a <strong>3 arquivos essenciais</strong> que funcionam juntos para criar upsells de alta conversão em minutos.</p>
+            
+            <h3 style="color: #333; margin-top: 25px; margin-bottom: 15px;">Fluxo do Processo:</h3>
+            <div class="process-flow">
+                <div class="flow-step">📋 Enviar VSL</div>
+                <div class="flow-step">→</div>
+                <div class="flow-step">🔍 IA Analisa</div>
+                <div class="flow-step">→</div>
+                <div class="flow-step">✍️ Cria Briefing</div>
+                <div class="flow-step">→</div>
+                <div class="flow-step">📝 Gera Copy</div>
+                <div class="flow-step">→</div>
+                <div class="flow-step">✅ Pronto!</div>
+            </div>
+        </div>
+
+        <div class="files-grid">
+            <!-- Framework Card -->
+            <div class="file-card">
+                <div class="file-header">
+                    <div class="file-icon">📚</div>
+                    <h3>Framework v3.0</h3>
+                </div>
+                <div class="file-content">
+                    <h4>O Sistema Completo</h4>
+                    <p class="file-description">
+                        A estrutura definitiva com 16 passos comprovados, 4 estruturas de upsell, posicionamento estratégico, prova social específica, ancoragem de preço e muito mais.
+                    </p>
+                    <ul class="file-features">
+                        <li>16 passos comprovados</li>
+                        <li>4 estruturas de upsell</li>
+                        <li>Posicionamento estratégico</li>
+                        <li>Prova social por tipo</li>
+                        <li>Ancoragem de preço</li>
+                        <li>CTAs estratégicos</li>
+                        <li>Educação como gatilho</li>
+                        <li>Checklists completos</li>
+                    </ul>
+                    <a href="FRAMEWORK_UPSELL_v3.0.pdf" download class="download-btn">📥 Baixar Framework</a>
+                </div>
+            </div>
+
+            <!-- Biblioteca Card -->
+            <div class="file-card">
+                <div class="file-header">
+                    <div class="file-icon">🎬</div>
+                    <h3>Biblioteca de Modelos</h3>
+                </div>
+                <div class="file-content">
+                    <h4>6 Upsells Reais que Convertem</h4>
+                    <p class="file-description">
+                        Análise completa de 6 upsells validados com padrões identificados, variações prontas para usar e insights do que funciona em cada contexto.
+                    </p>
+                    <ul class="file-features">
+                        <li>6 modelos reais</li>
+                        <li>Padrões identificados</li>
+                        <li>Variações de cada bloco</li>
+                        <li>Gatilhos psicológicos</li>
+                        <li>O que funciona bem</li>
+                        <li>Casos de uso específicos</li>
+                        <li>Estruturas diferentes</li>
+                        <li>Pronto para adaptar</li>
+                    </ul>
+                    <a href="BIBLIOTECA_MODELOS_UPSELL.pdf" download class="download-btn">📥 Baixar Biblioteca</a>
+                </div>
+            </div>
+
+            <!-- Prompts Card -->
+            <div class="file-card">
+                <div class="file-header">
+                    <div class="file-icon">💬</div>
+                    <h3>Prompts Sequenciados</h3>
+                </div>
+                <div class="file-content">
+                    <h4>6 Prompts para Usar com IA</h4>
+                    <p class="file-description">
+                        Prompts prontos para usar com qualquer IA generativa. Guia completo do fluxo desde a inicialização até a entrega final da copy.
+                    </p>
+                    <ul class="file-features">
+                        <li>6 prompts sequenciados</li>
+                        <li>Inicialização automática</li>
+                        <li>Análise de contexto</li>
+                        <li>Criação de briefing</li>
+                        <li>Geração de copy</li>
+                        <li>Revisão e ajustes</li>
+                        <li>Entrega final</li>
+                        <li>10-15 min por upsell</li>
+                    </ul>
+                    <a href="PROMPTS_SEQUENCIADOS.pdf" download class="download-btn">📥 Baixar Prompts</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="how-to-use">
+            <h2>Como Usar Este Framework</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Baixe os 3 Arquivos</h3>
+                    <p>Comece baixando o Framework v3.0, a Biblioteca de Modelos e os Prompts Sequenciados.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Estude o Framework</h3>
+                    <p>Leia o Framework v3.0 para entender as 4 estruturas, os 16 passos e os gatilhos psicológicos.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Consulte a Biblioteca</h3>
+                    <p>Quando criar um novo upsell, consulte a Biblioteca para ver exemplos similares e variações.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Use os Prompts</h3>
+                    <p>Copie e cole os prompts na sua IA favorita (Claude, ChatGPT, etc.) seguindo a sequência.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Envie a VSL Anterior</h3>
+                    <p>Forneça a VSL do produto anterior + 5 informações do upsell em uma única mensagem.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <h3>Receba a Copy Pronta</h3>
+                    <p>Em 10-15 minutos, você terá uma copy profissional, pronta para gravar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <h2>Fluxo Completo do Processo</h2>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>📋 Etapa 1: Inicialização</h3>
+                    <p>Você envia os frameworks + biblioteca. A IA solicita a VSL anterior + 5 informações essenciais.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>🔍 Etapa 2: Análise de Contexto</h3>
+                    <p>A IA analisa a VSL e extrai avatar, dor, desejo, estrutura de upsell e objeção principal.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>✍️ Etapa 3: Criação do Briefing</h3>
+                    <p>A IA cria um "roteiro" com os 16 passos e argumentos específicos. Você valida antes de escrever.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>📝 Etapa 4: Geração da Copy</h3>
+                    <p>A IA escreve a copy completa seguindo o briefing validado, com formatação profissional.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>🔧 Etapa 5: Revisão e Ajustes</h3>
+                    <p>Você revisa e solicita ajustes específicos. A IA refina em minutos.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>✅ Etapa 6: Entrega Final</h3>
+                    <p>Copy pronta para gravar! Checklist de qualidade incluído.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq">
+            <h2>Perguntas Frequentes</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Preciso ser copywriter para usar este framework?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Não! O framework foi criado para ser usado com IA generativa (Claude, ChatGPT, etc.). Você fornece as informações e a IA faz o trabalho pesado. O framework garante que a IA gere copy de qualidade profissional.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Qual IA devo usar?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Qualquer IA generativa funciona: Claude, ChatGPT, Gemini, etc. O framework foi testado com múltiplas IAs. Recomendo Claude ou ChatGPT 4 para melhores resultados.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Quanto tempo leva para criar um upsell?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    10-15 minutos. Você envia a VSL + 5 informações, a IA analisa, cria briefing, você valida, a IA gera copy, você revisa. Pronto!
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Posso usar este framework para downsells também?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Sim! O framework funciona para upsells, downsells, OTOs e qualquer oferta adicional. A estrutura é a mesma, apenas o posicionamento muda.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>E se a copy não ficar boa na primeira vez?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    O framework inclui checklists pré e pós-escrita. Se algo não ficar bom, você solicita ajustes específicos (aumentar urgência, adicionar prova social, etc.) e a IA refina em minutos.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Qual é a taxa de conversão esperada?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Depende do produto, público e contexto. Mas o framework foi testado com upsells que convertem 15-40%. Alguns casos chegam a 50%+. O importante é testar e otimizar.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Posso compartilhar este framework com minha equipe?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Sim! Este framework é para seu uso pessoal e de sua equipe. Você pode compartilhar internamente sem problemas.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Framework de Upsell — Matheus Lourenço</strong></p>
+            <p>Sistema Completo para Criar Copy de Upsell de Alta Conversão</p>
+            <p style="margin-top: 20px; opacity: 0.8;">© 2025 Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            answer.classList.toggle('active');
+            toggle.textContent = answer.classList.contains('active') ? '−' : '+';
+        }
+    </script>
+</body>
+</html>
